@@ -6,10 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>WebHarvest Support - Get Help</title>
     <meta name="description"
-        content="Get help with WebHarvest. Documentation, tutorials, examples, community support, and professional assistance for web scraping and data extraction projects." />
+        content="Get help with WebHarvest: GitHub issues, legacy documentation, examples, and community resources." />
     <meta name="keywords"
         content="webharvest support, documentation, community, help, tutorials, examples, web scraping help" />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://webharvest.org/support.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://webharvest.org/support.html" />
+    <meta property="og:title" content="WebHarvest Support" />
+    <meta property="og:description"
+        content="Get help with WebHarvest: GitHub issues, legacy documentation, and examples." />
+    <meta property="og:image" content="https://webharvest.org/images/logo.png" />
     <link rel="stylesheet" href="css/enterprise.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -50,7 +57,7 @@
         <div class="container hero-inner">
             <div class="hero-content">
                 <h1>Get Help with<br />WebHarvest</h1>
-                <p class="lead">Community support, bug tracking, and resources</p>
+                <p class="lead">GitHub is the development home for source code, bug reports, and feature ideas</p>
             </div>
         </div>
     </section>
@@ -58,21 +65,21 @@
     <!-- Support Links -->
     <section class="container" style="margin-top: 4rem;">
         <div class="section-header">
-            <h2>How Can We Help?</h2>
-            <p class="section-subtitle">Multiple channels to get support and contribute</p>
+            <h2>How can we help?</h2>
+            <p class="section-subtitle">Latest published release: v2.2.0. v2.3 is in progress and not released.</p>
         </div>
 
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon">
-                    <i class="fas fa-life-ring"></i>
+                    <i class="fab fa-github"></i>
                 </div>
-                <h3>Community Support</h3>
-                <p>Get help from the WebHarvest community. Ask questions, share solutions, and connect with other users.
-                </p>
+                <h3>Application source</h3>
+                <p>Browse code, tags, and history in the WebHarvest application repository.</p>
                 <div class="feature-tags">
-                    <a href="https://sourceforge.net/p/web-harvest/bugs/new/" target="_blank" class="tag">
-                        <i class="fas fa-external-link-alt"></i> Ask Community
+                    <a href="https://github.com/web-harvest/web-harvest" target="_blank" rel="noopener noreferrer"
+                        class="tag">
+                        <i class="fas fa-external-link-alt"></i> web-harvest/web-harvest
                     </a>
                 </div>
             </div>
@@ -81,11 +88,16 @@
                 <div class="feature-icon">
                     <i class="fas fa-bug"></i>
                 </div>
-                <h3>Report Bugs</h3>
-                <p>Found a bug? Help us improve WebHarvest by reporting issues on our tracker.</p>
+                <h3>Report bugs</h3>
+                <p>File issues in the application repository with reproduction details.</p>
                 <div class="feature-tags">
-                    <a href="https://sourceforge.net/p/web-harvest/bugs/" target="_blank" class="tag">
-                        <i class="fas fa-external-link-alt"></i> Bug Tracker
+                    <a href="https://github.com/web-harvest/web-harvest/issues/new" target="_blank"
+                        rel="noopener noreferrer" class="tag">
+                        <i class="fas fa-external-link-alt"></i> New issue
+                    </a>
+                    <a href="https://github.com/web-harvest/web-harvest/issues" target="_blank"
+                        rel="noopener noreferrer" class="tag">
+                        <i class="fas fa-external-link-alt"></i> Open issues
                     </a>
                 </div>
             </div>
@@ -94,11 +106,12 @@
                 <div class="feature-icon">
                     <i class="fas fa-lightbulb"></i>
                 </div>
-                <h3>Feature Requests</h3>
-                <p>Have an idea for a new feature? Share your suggestions and vote on others.</p>
+                <h3>Feature ideas</h3>
+                <p>Suggest enhancements via GitHub issues on the application repository.</p>
                 <div class="feature-tags">
-                    <a href="https://sourceforge.net/p/web-harvest/feature-requests/" target="_blank" class="tag">
-                        <i class="fas fa-external-link-alt"></i> Submit Request
+                    <a href="https://github.com/web-harvest/web-harvest/issues/new" target="_blank"
+                        rel="noopener noreferrer" class="tag">
+                        <i class="fas fa-external-link-alt"></i> Propose a feature
                     </a>
                 </div>
             </div>
@@ -107,11 +120,11 @@
                 <div class="feature-icon">
                     <i class="fas fa-book"></i>
                 </div>
-                <h3>Documentation</h3>
-                <p>Browse comprehensive guides, API references, and examples to get started.</p>
+                <h3>Legacy documentation</h3>
+                <p>Migrated documentation snapshot in this repository (under review; see website issue #11).</p>
                 <div class="feature-tags">
                     <a href="documentation/" class="tag">
-                        <i class="fas fa-arrow-right"></i> View Docs
+                        <i class="fas fa-arrow-right"></i> documentation/
                     </a>
                 </div>
             </div>
@@ -121,10 +134,10 @@
                     <i class="fas fa-code"></i>
                 </div>
                 <h3>Examples</h3>
-                <p>Explore ready-to-use configurations covering common scraping scenarios.</p>
+                <p>Example XML configurations shipped with this website snapshot.</p>
                 <div class="feature-tags">
                     <a href="examples/" class="tag">
-                        <i class="fas fa-arrow-right"></i> Browse Examples
+                        <i class="fas fa-arrow-right"></i> Browse examples
                     </a>
                 </div>
             </div>
@@ -134,11 +147,31 @@
                     <i class="fas fa-download"></i>
                 </div>
                 <h3>Downloads</h3>
-                <p>Get the latest releases, extension modules, and source code from SourceForge.</p>
+                <p>Published v2.2.0 artifacts (existing SourceForge file release links).</p>
                 <div class="feature-tags">
                     <a href="https://sourceforge.net/projects/web-harvest/files/webhervest/2.2.0/" target="_blank"
-                        class="tag">
+                        rel="noopener noreferrer" class="tag">
                         <i class="fas fa-external-link-alt"></i> Download v2.2.0
+                    </a>
+                    <a href="index.html#download" class="tag">
+                        <i class="fas fa-arrow-right"></i> All v2.2.0 links
+                    </a>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3>GitHub organization</h3>
+                <p>Other WebHarvest repositories, including this website source.</p>
+                <div class="feature-tags">
+                    <a href="https://github.com/web-harvest" target="_blank" rel="noopener noreferrer" class="tag">
+                        <i class="fas fa-external-link-alt"></i> web-harvest
+                    </a>
+                    <a href="https://github.com/web-harvest/website/issues" target="_blank" rel="noopener noreferrer"
+                        class="tag">
+                        <i class="fas fa-external-link-alt"></i> Website issues
                     </a>
                 </div>
             </div>
@@ -148,55 +181,56 @@
     <!-- Quick Help -->
     <section class="container" style="margin-top: 6rem; margin-bottom: 6rem;">
         <div class="section-header">
-            <h2>Quick Help Resources</h2>
-            <p class="section-subtitle">Common questions and helpful links</p>
+            <h2>Quick help resources</h2>
+            <p class="section-subtitle">Starter links for published 2.2.x documentation pages</p>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem;">
             <div class="feature-card" style="background: var(--gray-50);">
-                <h3><i class="fas fa-question-circle" style="color: var(--primary);"></i> Getting Started</h3>
+                <h3><i class="fas fa-question-circle" style="color: var(--primary);"></i> Getting started</h3>
                 <ul style="color: var(--gray-700); line-height: 1.8; margin-left: 1.5rem;">
-                    <li><a href="documentation/getting-started.html" style="color: var(--primary);">Getting Started
-                            Tutorial</a></li>
-                    <li><a href="examples/" style="color: var(--primary);">Example Configurations</a></li>
-                    <li><a href="documentation/2.2.0/" style="color: var(--primary);">Core Plugins Reference</a></li>
-                    <li><a href="ide.html" style="color: var(--primary);">Web IDE Guide</a></li>
+                    <li><a href="documentation/getting-started.html" style="color: var(--primary);">Getting started
+                            tutorial</a></li>
+                    <li><a href="examples/" style="color: var(--primary);">Example configurations</a></li>
+                    <li><a href="documentation/2.2.0/" style="color: var(--primary);">2.2.0 processor reference</a></li>
+                    <li><a href="news.html" style="color: var(--primary);">Release status</a></li>
                 </ul>
             </div>
 
             <div class="feature-card" style="background: var(--gray-50);">
                 <h3><i class="fas fa-tools" style="color: var(--lime);"></i> Troubleshooting</h3>
                 <ul style="color: var(--gray-700); line-height: 1.8; margin-left: 1.5rem;">
-                    <li><a href="https://sourceforge.net/p/web-harvest/bugs/" target="_blank"
-                            style="color: var(--primary);">Known Issues</a></li>
-                    <li><a href="documentation/" style="color: var(--primary);">Configuration FAQ</a></li>
-                    <li><a href="documentation/architecture.html" style="color: var(--primary);">Architecture Guide</a>
-                    </li>
-                    <li><a href="https://sourceforge.net/p/web-harvest/bugs/new/" target="_blank"
-                            style="color: var(--primary);">Ask Community</a></li>
+                    <li><a href="https://github.com/web-harvest/web-harvest/issues" target="_blank"
+                            rel="noopener noreferrer" style="color: var(--primary);">Search open issues</a></li>
+                    <li><a href="documentation/" style="color: var(--primary);">Documentation index</a></li>
+                    <li><a href="documentation/architecture.html" style="color: var(--primary);">Architecture
+                            overview</a></li>
+                    <li><a href="https://github.com/web-harvest/web-harvest/issues/new" target="_blank"
+                            rel="noopener noreferrer" style="color: var(--primary);">File a new issue</a></li>
                 </ul>
             </div>
         </div>
 
         <div
             style="max-width: 55rem; margin: 3rem auto 0; text-align: center; padding: 2rem; background: linear-gradient(135deg, var(--primary), var(--purple-600)); color: white; border-radius: 0.75rem;">
-            <h3 style="margin-bottom: 1rem; color: white;"><i class="fas fa-heart"></i> Support the Project</h3>
+            <h3 style="margin-bottom: 1rem; color: white;"><i class="fas fa-heart"></i> Support the project</h3>
             <p style="margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.6;">
-                WebHarvest is open source and maintained by volunteers. Your feedback, bug reports,
-                and contributions help make it better for everyone.
+                WebHarvest is open source. Bug reports, documentation fixes, and code contributions on GitHub help
+                improve the project for everyone.
             </p>
             <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <a href="https://sourceforge.net/p/web-harvest/bugs/" target="_blank" class="btn"
-                    style="background: white; color: var(--primary);">
-                    <i class="fas fa-bug"></i> Report Bugs
+                <a href="https://github.com/web-harvest/web-harvest/issues/new" target="_blank"
+                    rel="noopener noreferrer" class="btn" style="background: white; color: var(--primary);">
+                    <i class="fas fa-bug"></i> Report a bug
                 </a>
-                <a href="https://sourceforge.net/p/web-harvest/feature-requests/" target="_blank" class="btn"
+                <a href="https://github.com/web-harvest/web-harvest/issues/new" target="_blank"
+                    rel="noopener noreferrer" class="btn"
                     style="background: rgba(255,255,255,0.2); color: white; border: 1px solid white;">
-                    <i class="fas fa-star"></i> Share Ideas
+                    <i class="fas fa-star"></i> Suggest a feature
                 </a>
                 <a href="about.html" class="btn"
                     style="background: rgba(255,255,255,0.2); color: white; border: 1px solid white;">
-                    <i class="fas fa-users"></i> Join Community
+                    <i class="fas fa-users"></i> About the project
                 </a>
             </div>
         </div>
@@ -207,10 +241,12 @@
         <div class="container footer-content">
             <div class="footer-links">
                 <a href="about.html">About</a>
-                <a href="documentation/2.2.0/">Plugins</a>
-                <a href="documentation/">Documentation</a>
-                <a href="examples/">Examples</a>
+                <a href="news.html">News</a>
                 <a href="support.html">Support</a>
+                <a href="documentation/">Legacy documentation</a>
+                <a href="https://github.com/web-harvest">GitHub organization</a>
+                <a href="https://github.com/web-harvest/web-harvest">Application source</a>
+                <a href="https://github.com/web-harvest/web-harvest/issues">Issues</a>
                 <a href="https://sourceforge.net/projects/web-harvest/">SourceForge</a>
             </div>
             <div class="footer-legal">

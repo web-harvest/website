@@ -7,6 +7,13 @@
     <title>About WebHarvest - Open Source Web Scraping Framework</title>
     <meta name="description"
         content="Learn about WebHarvest's history, contributors, and evolution from 2006 to 2025." />
+    <link rel="canonical" href="https://webharvest.org/about.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://webharvest.org/about.html" />
+    <meta property="og:title" content="About WebHarvest" />
+    <meta property="og:description"
+        content="Learn about WebHarvest's history, contributors, and evolution from 2006 to 2025." />
+    <meta property="og:image" content="https://webharvest.org/images/logo.png" />
     <link rel="stylesheet" href="css/enterprise.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -149,16 +156,11 @@
                     <div style="flex: 1;">
                         <h3 style="font-size: 1.5rem; margin-bottom: 1rem; font-weight: 700;">Complete Modernization &
                             New IDE</h3>
-                        <p style="line-height: 1.7; font-size: 1.05rem;">Major breakthrough: new plugin architecture
-                            fully
-                            implemented, core
-                            completely rewritten, most of the project refactored from scratch. Modern web-based IDE
-                            replaces legacy
-                            Swing GUI. Migration to Apache HttpClient 5, Java 11+, comprehensive test coverage (2600+
-                            tests),
-                            updated dependencies, extensive documentation. Work continues on test improvements and bug
-                            fixes.
-                            WebHarvest v2.2 enters modern era.</p>
+                        <p style="line-height: 1.7; font-size: 1.05rem;">Continued modernization toward WebHarvest v2.2,
+                            including work on the plugin architecture, a web-based IDE alongside the legacy desktop UI,
+                            dependency updates, and documentation. Tag <code>2.2.0</code> marks the latest published
+                            release in the GitHub application repository; later 2.3.x work remains in progress on the
+                            default branch.</p>
                     </div>
                 </div>
             </div>
@@ -222,11 +224,8 @@
                         </div>
                     </div>
                     <p style="color: var(--gray-600); margin-bottom: 1rem;">
-                        Core contributor since 2012. Designed modern plugin architecture, event-driven system, and
-                        cloud-ready
-                        infrastructure that powers today's framework. Led comprehensive modernization (2024-2025): Java
-                        11+ migration,
-                        web-based IDE, HttpClient 5 upgrade, and extensive test coverage improvements.
+                        Core contributor since 2012. Led modernization efforts including the move toward the current plugin
+                        architecture and recent release work through v2.2.0.
                     </p>
                     <div style="color: var(--gray-500); font-size: 0.875rem;">
                         <span style="color: var(--primary);">2012-2025</span>
@@ -301,42 +300,6 @@
         </div>
     </section>
 
-    <!-- Key Achievements -->
-    <section style="padding: 4rem 0; background: var(--gray-50);">
-        <div class="container">
-            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem;">Key Achievements</h2>
-
-            <div
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; max-width: 75rem; margin: 0 auto;">
-
-                <div style="text-align: center; padding: 2rem;">
-                    <div style="font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;">19
-                    </div>
-                    <div style="font-size: 1.125rem; color: var(--gray-600);">Years of Development</div>
-                </div>
-
-                <div style="text-align: center; padding: 2rem;">
-                    <div style="font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;">47+
-                    </div>
-                    <div style="font-size: 1.125rem; color: var(--gray-600);">Core Plugins</div>
-                </div>
-
-                <div style="text-align: center; padding: 2rem;">
-                    <div style="font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;">2,500+
-                    </div>
-                    <div style="font-size: 1.125rem; color: var(--gray-600);">Test Cases</div>
-                </div>
-
-                <div style="text-align: center; padding: 2rem;">
-                    <div style="font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;">100%
-                    </div>
-                    <div style="font-size: 1.125rem; color: var(--gray-600);">Open Source</div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
     <!-- License & Legal -->
     <section style="padding: 6rem 0;">
         <div class="container" style="max-width: 60rem;">
@@ -367,12 +330,16 @@
     <section class="download container" style="margin-top: 6rem; margin-bottom: 6rem;">
         <div class="download-card">
             <h2>Get WebHarvest</h2>
-            <p>Download the latest version and join our community</p>
+            <p>Latest published release: <strong>v2.2.0</strong>. Development on <strong>2.3</strong> is in progress
+                and not released.</p>
             <div class="download-buttons">
-                <a href="https://sourceforge.net/projects/web-harvest/" class="btn btn-primary btn-large">
-                    <i class="fas fa-download"></i> Download from SourceForge
+                <a href="https://sourceforge.net/projects/web-harvest/files/webhervest/2.2.0/" class="btn btn-primary btn-large">
+                    <i class="fas fa-download"></i> Download v2.2.0
                 </a>
-                <a href="support.html" class="btn btn-secondary btn-large">
+                <a href="https://github.com/web-harvest/web-harvest" class="btn btn-secondary btn-large">
+                    <i class="fab fa-github"></i> Source on GitHub
+                </a>
+                <a href="support.html" class="btn btn-outline btn-large">
                     <i class="fas fa-question-circle"></i> Get Support
                 </a>
             </div>
@@ -384,10 +351,12 @@
         <div class="container footer-content">
             <div class="footer-links">
                 <a href="about.html">About</a>
-                <a href="documentation/2.2.0/">Plugins</a>
-                <a href="documentation/">Documentation</a>
-                <a href="examples/">Examples</a>
+                <a href="news.html">News</a>
                 <a href="support.html">Support</a>
+                <a href="documentation/">Legacy documentation</a>
+                <a href="https://github.com/web-harvest">GitHub organization</a>
+                <a href="https://github.com/web-harvest/web-harvest">Application source</a>
+                <a href="https://github.com/web-harvest/web-harvest/issues">Issues</a>
                 <a href="https://sourceforge.net/projects/web-harvest/">SourceForge</a>
             </div>
             <div class="footer-legal">
