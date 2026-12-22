@@ -235,7 +235,16 @@ body {
 
 .hero-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--spacing-4);
+    align-items: center;
+}
+
+.hero-buttons .btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .hero-visual {
@@ -1577,6 +1586,12 @@ body {
     .hero-buttons {
         flex-direction: column;
         align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        white-space: normal;
+        text-align: center;
+        justify-content: center;
     }
 
     .features-grid,
