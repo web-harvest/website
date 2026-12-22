@@ -1,18 +1,23 @@
 # Domain and hosting status — webharvest.org
 
-**Status updated:** 2026-11-14  
+**Status updated:** 2026-12-22  
 **Decision record:** [website#4](https://github.com/web-harvest/website/issues/4)  
-**Transition policy:** [website#7](https://github.com/web-harvest/website/issues/7)
+**Transition policy:** [website#7](https://github.com/web-harvest/website/issues/7)  
+**Publishing workflow:** [website#5](https://github.com/web-harvest/website/issues/5)
 
 ## Current decision
 
-**No production host, canonical hostname, DNS change, TLS change, redirect, or cutover is approved.**
+**GitHub Pages is selected** for hosting this repository’s static site.
 
-The currently operating SourceForge-hosted public website is to remain available as the legacy/continuity endpoint during the transition. It is not a development source, upstream, mirror, or authority for code or documentation.
+**`https://webharvest.org/`** is the **canonical production URL** for the site (per #4). The custom domain is **not connected yet**; DNS, TLS, GitHub Pages custom-domain configuration, and a **production** Pages deploy still require **separate explicit maintainer approval**.
 
-GitHub is the sole source of truth for application code, collaboration, CI and releases. The `web-harvest/website` repository is the canonical source for website content and publishing tooling.
+Until the domain is connected, the **preview** build may be published manually to the project Pages URL (`https://web-harvest.github.io/website/`). Preview packages apply **`noindex`** to every HTML page at build time; they must not be treated as the canonical indexed site.
 
-The earlier GitHub Pages / `https://webharvest.org/` / `www`-to-apex proposal is superseded by the transition decision in #7. GitHub Pages remains a possible future option only; it is not selected.
+The **Publish GitHub Pages** workflow blocks **production** mode unless the repository variable **`WEBHARVEST_PRODUCTION_ENABLED`** is set to `true`. That variable is **not set** today. Maintainer **Robert** should set it to `true` only after `https://webharvest.org/` is connected (DNS/TLS and GitHub Pages custom domain) and production publishing is explicitly approved. Preview runs are unaffected when the variable is unset.
+
+The currently operating SourceForge-hosted public website remains the legacy/continuity endpoint during the transition. It is not a development source, upstream, mirror, or authority for code or documentation.
+
+GitHub is the sole source of truth for application code, collaboration, CI, and releases. The `web-harvest/website` repository is the canonical source for website content and publishing tooling.
 
 ## Historical DNS/HTTP observation
 
@@ -26,28 +31,30 @@ The read-only inspection recorded on 2026-11-14 reported:
 | HTTPS | TLS handshake failed in the inspection environment | Historical observation |
 | Repository deployment | Domain was not serving this repository | Historical observation |
 
-These are a dated snapshot, not live verification and not authorization to change anything. Re-check DNS and hosting directly before any future launch decision.
+These are a dated snapshot, not live verification and not authorization to change anything. Re-check DNS and hosting directly before any production cutover.
 
-## Future launch prerequisites
+## Launch prerequisites (production on webharvest.org)
 
-A separate explicit maintainer decision is required before selecting a host or canonical hostname, configuring custom domains/DNS/TLS, deploying, redirecting, or replacing public URLs.
+Separate maintainer approval is still required for:
 
-Before that decision:
-- Inventory all routes, assets, downloads, sitemap, robots directives and canonical URLs.
-- Verify the candidate host supports the required routes, custom domain and HTTPS.
-- Validate a staging deployment and a tested rollback path.
-- Prepare an exact DNS change list; preserve MX/TXT, email and domain-verification records.
+- Porkbun (or registrar) DNS changes and preservation of MX/TXT and verification records
+- GitHub Pages custom domain and TLS for `webharvest.org`
+- Setting **`WEBHARVEST_PRODUCTION_ENABLED`** to `true` and running the publish workflow in **production** mode, plus any redirect/cutover from the legacy site
+
+Before production cutover:
+
+- Inventory routes, assets, downloads, sitemap, robots directives, and canonical URLs (ongoing in this repository).
+- Validate preview deployment and a tested rollback path.
 - Prepare an old-URL-to-new-URL map and SEO continuity checks.
 
 ## Guardrails
 
-- Keep the currently operating public website available.
+- Keep the currently operating public website available until an approved cutover.
 - Do not access, fetch, compare, synchronize, overwrite, redirect, or otherwise interact with SourceForge as part of development or migration.
-- Do not change Porkbun DNS, registrar settings, hosting, TLS, GitHub Pages settings, canonical URLs, redirects, or production deployment.
-- Do not infer launch approval from merging a content or source-migration PR.
-- No DNS or production change without explicit maintainer approval.
-
+- Do not change Porkbun DNS, registrar settings, GitHub Pages custom domain, production DNS/TLS, canonical live redirects, or run **production** publishing without explicit maintainer approval.
+- Do not infer launch or DNS approval from merging a content, tooling, or preview-publishing PR.
+- Preview builds use `noindex`; do not commit a production `sitemap.xml` or `Sitemap:` line in the source `robots.txt` until policy allows (see CI checks).
 
 ## Validation workflow
 
-The website validation workflow runs for pull requests targeting any branch, including migration and documentation branches. It is a non-deploying validation workflow; it does not publish the site or alter production hosting.
+The website validation workflow runs on pull requests and pushes to `main`. It is non-deploying. The **Publish GitHub Pages** workflow is `workflow_dispatch` only and does not run on pull requests.

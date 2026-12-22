@@ -32,6 +32,13 @@ jobs:
       - name: Run focused unit tests
         run: python -m unittest discover -s tests -v
 
+      - name: Build preview and production packages
+        run: |
+          python scripts/build_website.py preview --output "$RUNNER_TEMP/preview"
+          python scripts/build_website.py production --output "$RUNNER_TEMP/production"
+          python scripts/check_package_links.py "$RUNNER_TEMP/preview"
+          python scripts/check_package_links.py "$RUNNER_TEMP/production"
+
       - name: Check legacy example markup
         run: python scripts/fix_html_examples.py --check
 

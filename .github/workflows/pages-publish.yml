@@ -1,0 +1,82 @@
+name: Publish GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Build mode
+        type: choice
+        options:
+          - preview
+          - production
+        default: preview
+        required: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish (${{ inputs.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Require main branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "GitHub Pages publishing is only allowed from the main branch (ref: ${GITHUB_REF})."
+          exit 1
+
+      - name: Block production publish until enabled
+        if: inputs.mode == 'production' && vars.WEBHARVEST_PRODUCTION_ENABLED != 'true'
+        run: |
+          echo "Production publishing stays disabled until the maintainer sets the repository variable WEBHARVEST_PRODUCTION_ENABLED to true after https://webharvest.org/ is connected and production publishing is approved."
+          exit 1
+
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build website package
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          python scripts/build_website.py "$MODE" \
+            --output "$RUNNER_TEMP/site"
+
+      - name: Record build in job summary
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          {
+            echo "### GitHub Pages publish"
+            echo ""
+            echo "- **Mode:** $MODE"
+            echo "- **Commit:** \`${GITHUB_SHA}\`"
+            echo "- **Ref:** \`${GITHUB_REF}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
