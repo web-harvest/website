@@ -819,10 +819,18 @@ body {
 
 .download-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--spacing-4);
     justify-content: center;
     position: relative;
     z-index: 1;
+}
+
+.download-buttons .btn {
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    max-width: 100%;
 }
 
 /* ===================================
@@ -1403,18 +1411,18 @@ body {
     margin: 3rem auto 0;
 }
 
-.timeline-item {
+.about-timeline .timeline-item {
     display: flex;
     gap: var(--spacing-12);
     margin-bottom: var(--spacing-16);
     padding-bottom: var(--spacing-12);
 }
 
-.timeline-item--ruled {
+.about-timeline .timeline-item--ruled {
     border-bottom: 2px solid var(--gray-200);
 }
 
-.timeline-item--last {
+.about-timeline .timeline-item--last {
     margin-bottom: 0;
     padding-bottom: 0;
 }
@@ -1429,6 +1437,7 @@ body {
     font-size: 1.75rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
+    white-space: nowrap;
 }
 
 .timeline-body {
@@ -1525,8 +1534,18 @@ body {
         align-items: flex-start;
         justify-content: flex-start;
         height: auto;
-        padding: var(--spacing-3) 0;
+        padding-top: var(--spacing-3);
+        padding-bottom: var(--spacing-3);
         gap: var(--spacing-3);
+    }
+
+    .download-card {
+        padding: var(--spacing-10) var(--spacing-6);
+    }
+
+    .download-buttons {
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .brand {
@@ -1568,12 +1587,12 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .timeline-item {
+    .about-timeline .timeline-item {
         flex-direction: column;
         gap: var(--spacing-4);
     }
 
-    .timeline-date {
+    .about-timeline .timeline-date {
         width: auto;
     }
 
@@ -1588,7 +1607,12 @@ body {
 
 @media (max-width: 480px) {
     .container {
-        padding: 0 var(--spacing-4);
+        padding-left: var(--spacing-4);
+        padding-right: var(--spacing-4);
+    }
+
+    .download-card {
+        padding: var(--spacing-8) var(--spacing-4);
     }
 }
 
