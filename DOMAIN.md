@@ -13,6 +13,8 @@
 
 Until the domain is connected, the **preview** build may be published manually to the project Pages URL (`https://web-harvest.github.io/website/`). Preview packages apply **`noindex`** to every HTML page at build time; they must not be treated as the canonical indexed site.
 
+The **Publish GitHub Pages** workflow blocks **production** mode unless the repository variable **`WEBHARVEST_PRODUCTION_ENABLED`** is set to `true`. That variable is **not set** today. Maintainer **Robert** should set it to `true` only after `https://webharvest.org/` is connected (DNS/TLS and GitHub Pages custom domain) and production publishing is explicitly approved. Preview runs are unaffected when the variable is unset.
+
 The currently operating SourceForge-hosted public website remains the legacy/continuity endpoint during the transition. It is not a development source, upstream, mirror, or authority for code or documentation.
 
 GitHub is the sole source of truth for application code, collaboration, CI, and releases. The `web-harvest/website` repository is the canonical source for website content and publishing tooling.
@@ -37,7 +39,7 @@ Separate maintainer approval is still required for:
 
 - Porkbun (or registrar) DNS changes and preservation of MX/TXT and verification records
 - GitHub Pages custom domain and TLS for `webharvest.org`
-- Running the publish workflow in **production** mode and any redirect/cutover from the legacy site
+- Setting **`WEBHARVEST_PRODUCTION_ENABLED`** to `true` and running the publish workflow in **production** mode, plus any redirect/cutover from the legacy site
 
 Before production cutover:
 

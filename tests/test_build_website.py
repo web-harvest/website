@@ -7,6 +7,7 @@ from pathlib import Path
 from scripts.build_website import (
     EXCLUDED_TOP_LEVEL_NAMES,
     PREVIEW_ROBOTS_META,
+    STALE_ROBOTS_SITEMAP_COMMENT,
     apply_preview_robots_to_html,
     build_package,
     default_output_dir,
@@ -60,6 +61,11 @@ class BuildWebsiteTests(unittest.TestCase):
                 self.assertEqual(len(robots), 1, msg=html_path.name)
                 self.assertIn("noindex", robots[0].lower())
             self.assertFalse((preview / "sitemap.xml").exists())
+            source_robots = (REPO_ROOT / "robots.txt").read_bytes()
+            self.assertEqual(
+                (preview / "robots.txt").read_bytes(),
+                source_robots,
+            )
 
             for html_path in production.rglob("*.html"):
                 rel = html_path.relative_to(production)
@@ -70,9 +76,21 @@ class BuildWebsiteTests(unittest.TestCase):
                 )
             self.assertTrue((production / "sitemap.xml").is_file())
             robots_text = (production / "robots.txt").read_text(encoding="utf-8")
-            self.assertIn("Sitemap: https://webharvest.org/sitemap.xml", robots_text)
-            source_robots = (REPO_ROOT / "robots.txt").read_text(encoding="utf-8")
-            self.assertNotIn("Sitemap:", source_robots)
+            self.assertNotIn(STALE_ROBOTS_SITEMAP_COMMENT, robots_text)
+            sitemap_lines = [
+                line
+                for line in robots_text.splitlines()
+                if line.strip().lower().startswith("sitemap:")
+            ]
+            self.assertEqual(len(sitemap_lines), 1)
+            self.assertEqual(
+                sitemap_lines[0],
+                "Sitemap: https://webharvest.org/sitemap.xml",
+            )
+            self.assertNotIn(
+                "Sitemap:",
+                (REPO_ROOT / "robots.txt").read_text(encoding="utf-8"),
+            )
 
             document = ET.parse(production / "sitemap.xml")
             locations = {

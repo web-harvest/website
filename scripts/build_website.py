@@ -22,6 +22,10 @@ from scripts.generate_sitemap import generate_sitemap  # noqa: E402
 PRODUCTION_BASE_URL = "https://webharvest.org"
 SITEMAP_LINE = f"Sitemap: {PRODUCTION_BASE_URL}/sitemap.xml"
 
+STALE_ROBOTS_SITEMAP_COMMENT = (
+    "# No sitemap is advertised until a production hostname is explicitly selected."
+)
+
 ROOT_HTML_PAGES = (
     "about.html",
     "cli.html",
@@ -125,13 +129,30 @@ def apply_preview_mode(output_dir: Path) -> None:
         html_path.write_text(apply_preview_robots_to_html(original), encoding="utf-8")
 
 
+def strip_stale_robots_sitemap_comment(robots_text: str) -> str:
+    """Remove the obsolete no-sitemap comment from a production package only."""
+    lines = [
+        line
+        for line in robots_text.splitlines()
+        if line != STALE_ROBOTS_SITEMAP_COMMENT
+    ]
+    return "\n".join(lines).rstrip() + "\n"
+
+
 def apply_production_mode(output_dir: Path) -> None:
     sitemap_path = output_dir / "sitemap.xml"
     generate_sitemap(output_dir, PRODUCTION_BASE_URL, sitemap_path)
 
     robots_path = output_dir / "robots.txt"
-    robots_text = robots_path.read_text(encoding="utf-8").rstrip() + "\n"
-    if not any(line.strip().lower().startswith("sitemap:") for line in robots_text.splitlines()):
+    robots_text = strip_stale_robots_sitemap_comment(
+        robots_path.read_text(encoding="utf-8")
+    )
+    sitemap_lines = [
+        line
+        for line in robots_text.splitlines()
+        if line.strip().lower().startswith("sitemap:")
+    ]
+    if not sitemap_lines:
         robots_text = robots_text.rstrip() + "\n" + SITEMAP_LINE + "\n"
     robots_path.write_text(robots_text, encoding="utf-8")
 

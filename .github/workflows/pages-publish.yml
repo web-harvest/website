@@ -36,6 +36,12 @@ jobs:
           echo "GitHub Pages publishing is only allowed from the main branch (ref: ${GITHUB_REF})."
           exit 1
 
+      - name: Block production publish until enabled
+        if: inputs.mode == 'production' && vars.WEBHARVEST_PRODUCTION_ENABLED != 'true'
+        run: |
+          echo "Production publishing stays disabled until the maintainer sets the repository variable WEBHARVEST_PRODUCTION_ENABLED to true after https://webharvest.org/ is connected and production publishing is approved."
+          exit 1
+
       - name: Check out source
         uses: actions/checkout@v4
 
@@ -45,18 +51,22 @@ jobs:
           python-version: "3.12"
 
       - name: Build website package
+        env:
+          MODE: ${{ inputs.mode }}
         run: |
-          python scripts/build_website.py "${{ inputs.mode }}" \
+          python scripts/build_website.py "$MODE" \
             --output "$RUNNER_TEMP/site"
 
       - name: Record build in job summary
+        env:
+          MODE: ${{ inputs.mode }}
         run: |
           {
             echo "### GitHub Pages publish"
             echo ""
-            echo "- **Mode:** ${{ inputs.mode }}"
-            echo "- **Commit:** \`${{ github.sha }}\`"
-            echo "- **Ref:** \`${{ github.ref }}\`"
+            echo "- **Mode:** $MODE"
+            echo "- **Commit:** \`${GITHUB_SHA}\`"
+            echo "- **Ref:** \`${GITHUB_REF}\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Configure GitHub Pages
