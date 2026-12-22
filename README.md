@@ -12,7 +12,7 @@ A source snapshot from `web-harvest/web-harvest:2.2.x` is present on the migrati
 
 The application repository still contains `docs/web/**` on canonical `main` and must keep that tree until cutover criteria are met. No application source files were deleted in this migration.
 
-Domain under consideration: `webharvest.org`. It is **not yet approved as the production canonical hostname**. Current historical DNS/HTTP observations are recorded in [DOMAIN.md](DOMAIN.md). Do not treat the parked domain page as this site, and do not change DNS or hosting from this repository work.
+GitHub Pages is selected for hosting; **`https://webharvest.org/`** is the intended canonical production URL per [DOMAIN.md](DOMAIN.md). The custom domain is **not connected yet**. DNS/TLS and production publishing need separate maintainer approval.
 
 ## Local preview
 
@@ -21,10 +21,26 @@ From a clean checkout of this repository:
 ```sh
 python3 -m unittest discover -s tests -v
 python3 scripts/fix_html_examples.py --check
-python3 -m http.server 8765 --bind 127.0.0.1
+python3 scripts/build_website.py preview
+python3 -m http.server 8765 --bind 127.0.0.1 --directory ../dist/preview
 ```
 
-Then open `http://127.0.0.1:8765/`. This is a static preview only. It is not a production deployment.
+Open `http://127.0.0.1:8765/` for a root-path smoke test, or serve the same folder under a subpath (as on `https://web-harvest.github.io/website/`) with:
+
+```sh
+mkdir -p ../dist/serve/website
+cp -a ../dist/preview/. ../dist/serve/website/
+python3 -m http.server 8765 --bind 127.0.0.1 --directory ../dist/serve
+```
+
+Then open `http://127.0.0.1:8765/website/`. Build output is written to `../dist/<mode>/` and is not committed.
+
+Production package (sitemap and packaged `robots.txt` only—do not commit these into the repo root):
+
+```sh
+python3 scripts/build_website.py production
+python3 scripts/check_package_links.py ../dist/production
+```
 
 ## Intended ownership
 
@@ -48,7 +64,13 @@ The standard-library-only generator requires an explicit canonical URL:
 python3 scripts/generate_sitemap.py --base-url https://example.invalid --output /tmp/webharvest-sitemap.xml
 ```
 
-Replace the example URL only after the production hostname has been selected. Until then, generate only to a temporary path as shown; do not commit or publish a generated sitemap or advertise one in `robots.txt`. The generator also accepts `WEBSITE_BASE_URL`. It omits `lastmod` so clean checkouts produce identical sitemaps.
+The production hostname is `https://webharvest.org/`; the build script generates a sitemap into the **production package** only. Do not commit `sitemap.xml` or a `Sitemap:` line in the source `robots.txt`. Standalone generation for tests:
+
+```sh
+python3 scripts/generate_sitemap.py --base-url https://webharvest.org/ --output /tmp/webharvest-sitemap.xml
+```
+
+The generator also accepts `WEBSITE_BASE_URL`. It omits `lastmod` so clean checkouts produce identical sitemaps.
 
 The website-only legacy example repair helper supports a safe check mode:
 
@@ -76,7 +98,7 @@ python3 -m unittest discover -s tests -v
 
 ## Deployment
 
-No production deployment is configured. Hosting, canonical hostname (`webharvest.org` is intended but not yet serving this content), approval requirements and rollback must be decided before a deployment workflow is added. See [DOMAIN.md](DOMAIN.md).
+A manually triggered [Publish GitHub Pages](.github/workflows/pages-publish.yml) workflow builds **preview** (default, `noindex`) or **production** packages. It runs only on `main` via `workflow_dispatch` and does not deploy automatically on pull requests. Custom domain, DNS, and production publishes require separate approval—see [DOMAIN.md](DOMAIN.md).
 
 ## Security
 
