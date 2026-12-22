@@ -1520,7 +1520,7 @@ body {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
     html {
         scroll-padding-top: var(--spacing-4);
     }
@@ -1537,15 +1537,6 @@ body {
         padding-top: var(--spacing-3);
         padding-bottom: var(--spacing-3);
         gap: var(--spacing-3);
-    }
-
-    .download-card {
-        padding: var(--spacing-10) var(--spacing-6);
-    }
-
-    .download-buttons {
-        flex-direction: column;
-        align-items: stretch;
     }
 
     .brand {
@@ -1566,6 +1557,17 @@ body {
         align-items: center;
         min-height: 2.75rem;
         padding: var(--spacing-2) var(--spacing-3);
+    }
+}
+
+@media (max-width: 768px) {
+    .download-card {
+        padding: var(--spacing-10) var(--spacing-6);
+    }
+
+    .download-buttons {
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .hero h1 {
