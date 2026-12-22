@@ -85,6 +85,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-padding-top: 5rem;
+}
+
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
     color: var(--text-primary);
@@ -412,10 +416,13 @@ body {
     padding: var(--spacing-6);
     max-height: 400px;
     overflow: auto;
+    max-width: 100%;
 }
 
 .window-content pre {
     margin: 0;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 .window-content code {
@@ -1388,13 +1395,106 @@ body {
 }
 
 /* ===================================
+   LAYOUT HELPERS (about / support)
+   =================================== */
+
+.about-timeline {
+    max-width: 60rem;
+    margin: 3rem auto 0;
+}
+
+.timeline-item {
+    display: flex;
+    gap: var(--spacing-12);
+    margin-bottom: var(--spacing-16);
+    padding-bottom: var(--spacing-12);
+}
+
+.timeline-item--ruled {
+    border-bottom: 2px solid var(--gray-200);
+}
+
+.timeline-item--last {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.timeline-date {
+    flex-shrink: 0;
+    width: 10rem;
+    min-width: 0;
+}
+
+.timeline-year {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.timeline-body h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.timeline-body p {
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+.contributors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+}
+
+.support-help-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+/* ===================================
    RESPONSIVE
    =================================== */
 
 @media (max-width: 1024px) {
     .hero-inner {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         text-align: center;
+    }
+
+    .hero-content,
+    .hero-visual {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .hero-visual .code-window,
+    .ide-code-preview .code-window {
+        max-width: 100%;
+    }
+
+    .hero .window-content,
+    .hero-visual .window-content,
+    .ide-code-preview .window-content {
+        overflow-x: auto;
+    }
+
+    .ide-showcase {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--spacing-8);
+    }
+
+    .ide-features-list,
+    .ide-code-preview {
+        min-width: 0;
     }
 
     .hero h1 {
@@ -1407,16 +1507,55 @@ body {
 
     .hero-buttons {
         justify-content: center;
+        flex-wrap: wrap;
     }
 }
 
 @media (max-width: 768px) {
+    html {
+        scroll-padding-top: var(--spacing-4);
+    }
+
+    .site-header {
+        position: static;
+    }
+
+    .header-inner {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: flex-start;
+        height: auto;
+        padding: var(--spacing-3) 0;
+        gap: var(--spacing-3);
+    }
+
+    .brand {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
     .main-nav {
-        display: none;
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        gap: var(--spacing-2);
+        justify-content: flex-start;
+    }
+
+    .main-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: var(--spacing-2) var(--spacing-3);
     }
 
     .hero h1 {
         font-size: 2.5rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .features-grid,
@@ -1425,12 +1564,31 @@ body {
         grid-template-columns: 1fr;
     }
 
+    .support-help-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        gap: var(--spacing-4);
+    }
+
+    .timeline-date {
+        width: auto;
+    }
+
     .footer-content {
         gap: var(--spacing-5);
     }
 
     .footer-links {
         gap: var(--spacing-6);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 var(--spacing-4);
     }
 }
 
