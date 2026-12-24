@@ -233,6 +233,34 @@ body {
     max-width: 540px;
 }
 
+.hero .hero-description strong {
+    color: #ffffff;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    margin: 0 0 var(--spacing-4);
+    padding: 0.35rem 0.85rem;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.hero-release-status {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-release-status strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
 .hero-buttons {
     display: flex;
     flex-wrap: wrap;
@@ -555,6 +583,10 @@ body {
     gap: var(--spacing-8);
 }
 
+.features-grid--quad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .feature-card {
     background: white;
     border: 1px solid var(--gray-200);
@@ -623,6 +655,30 @@ body {
     background: var(--pink-700);
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(216, 27, 96, 0.35);
+}
+
+/* Prism spans use class="token tag"; reset UI pill styling inside code blocks */
+pre[class*="language-"] .token.tag,
+code[class*="language-"] .token.tag {
+    display: inline;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-weight: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    color: #f472b6;
+    text-decoration: none;
+    transform: none;
+}
+
+pre[class*="language-"] .token.tag:hover,
+code[class*="language-"] .token.tag:hover {
+    background: none;
+    transform: none;
+    box-shadow: none;
+    color: #ff79c6;
 }
 
 /* ===================================
@@ -1595,6 +1651,7 @@ body {
     }
 
     .features-grid,
+    .features-grid--quad,
     .processor-grid,
     .processors-grid {
         grid-template-columns: 1fr;

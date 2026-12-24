@@ -125,6 +125,12 @@ class BuildWebsiteTests(unittest.TestCase):
             self.assertNotIn("https://webharvest.org/index.html", locations)
 
             for package in (preview, production):
+                self.assertTrue(
+                    (package / "favicon.ico").is_file(),
+                    msg=f"{package.name} missing favicon.ico",
+                )
+
+            for package in (preview, production):
                 for forbidden in (
                     ".github",
                     "scripts",
