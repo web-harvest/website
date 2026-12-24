@@ -32,6 +32,9 @@ jobs:
       - name: Run focused unit tests
         run: python -m unittest discover -s tests -v
 
+      - name: Validate JSON-LD in HTML pages
+        run: python scripts/validate_json_ld.py
+
       - name: Build preview and production packages
         run: |
           python scripts/build_website.py preview --output "$RUNNER_TEMP/preview"
