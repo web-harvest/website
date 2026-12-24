@@ -41,6 +41,7 @@ ROOT_HTML_PAGES = (
 
 ROOT_PUBLISH_FILES = (
     "robots.txt",
+    "favicon.ico",
     "LICENSE",
     "NOTICE",
 )
