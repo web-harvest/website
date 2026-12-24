@@ -34,19 +34,26 @@ def discover_pages(site_root: Path) -> list[Path]:
     )
 
 
+def public_url_for_page(base_url: str, relative_posix: str) -> str:
+    """Return the public URL for a site-relative page path."""
+    base = base_url.rstrip("/") + "/"
+    if relative_posix == "index.html":
+        return base
+    return base + quote(relative_posix, safe="/:@")
+
+
 def generate_sitemap(site_root: Path, base_url: str, output: Path) -> int:
     """Write a sitemap and return the number of URLs written."""
     if not base_url.startswith(("https://", "http://")):
         raise ValueError("base_url must be an absolute HTTP(S) URL")
 
     root = ET.Element(f"{{{SITEMAP_NS}}}urlset")
-    base = base_url.rstrip("/") + "/"
 
     for page in discover_pages(site_root):
         relative = page.relative_to(site_root).as_posix()
         url = ET.SubElement(root, f"{{{SITEMAP_NS}}}url")
         loc = ET.SubElement(url, f"{{{SITEMAP_NS}}}loc")
-        loc.text = base + quote(relative, safe="/:@")
+        loc.text = public_url_for_page(base_url, relative)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     ET.indent(root, space="  ")

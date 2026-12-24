@@ -17,7 +17,10 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from scripts.generate_sitemap import generate_sitemap  # noqa: E402
+from scripts.generate_sitemap import (  # noqa: E402
+    generate_sitemap,
+    public_url_for_page,
+)
 
 PRODUCTION_BASE_URL = "https://webharvest.org"
 SITEMAP_LINE = f"Sitemap: {PRODUCTION_BASE_URL}/sitemap.xml"
@@ -77,6 +80,15 @@ GOOGLEBOT_META_PATTERN = re.compile(
 
 PREVIEW_ROBOTS_META = '<meta name="robots" content="noindex, nofollow" />'
 
+CANONICAL_LINK_PATTERN = re.compile(
+    r"<link\s+[^>]*\brel\s*=\s*[\"']canonical[\"'][^>]*>",
+    re.IGNORECASE,
+)
+ROBOTS_NAME_META_PATTERN = re.compile(
+    r"<meta\s+[^>]*\bname\s*=\s*[\"']robots[\"'][^>]*>",
+    re.IGNORECASE,
+)
+
 
 def default_output_dir(repo_root: Path, mode: str) -> Path:
     return repo_root.parent / "dist" / mode
@@ -111,6 +123,35 @@ def copy_package(repo_root: Path, output_dir: Path) -> None:
             output_dir / directory,
             dirs_exist_ok=True,
         )
+
+
+def canonical_href_for_html(relative_posix: str) -> str:
+    """Self-referencing canonical URL for a published HTML file."""
+    return public_url_for_page(PRODUCTION_BASE_URL, relative_posix)
+
+
+def apply_canonical_to_html(content: str, canonical_href: str) -> str:
+    """Ensure exactly one canonical link with the given href."""
+    tag = f'<link rel="canonical" href="{canonical_href}" />'
+    if CANONICAL_LINK_PATTERN.search(content):
+        return CANONICAL_LINK_PATTERN.sub(tag, content, count=1)
+    robots_match = ROBOTS_NAME_META_PATTERN.search(content)
+    if robots_match:
+        insert_at = robots_match.end()
+        return content[:insert_at] + f"\n    {tag}" + content[insert_at:]
+    head_match = re.search(r"<head[^>]*>", content, re.IGNORECASE)
+    if not head_match:
+        raise ValueError("HTML document has no <head> element")
+    insert_at = head_match.end()
+    return content[:insert_at] + f"\n    {tag}" + content[insert_at:]
+
+
+def apply_canonical_links(output_dir: Path) -> None:
+    for html_path in sorted(output_dir.rglob("*.html")):
+        relative = html_path.relative_to(output_dir).as_posix()
+        original = html_path.read_text(encoding="utf-8")
+        href = canonical_href_for_html(relative)
+        html_path.write_text(apply_canonical_to_html(original, href), encoding="utf-8")
 
 
 def apply_preview_robots_to_html(content: str) -> str:
@@ -162,6 +203,7 @@ def build_package(repo_root: Path, output_dir: Path, mode: str) -> int:
         raise ValueError(f"unsupported mode: {mode}")
 
     copy_package(repo_root, output_dir)
+    apply_canonical_links(output_dir)
 
     if mode == "preview":
         apply_preview_mode(output_dir)
