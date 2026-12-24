@@ -5,11 +5,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from scripts.build_website import (
+    CANONICAL_LINK_PATTERN,
     EXCLUDED_TOP_LEVEL_NAMES,
     PREVIEW_ROBOTS_META,
     STALE_ROBOTS_SITEMAP_COMMENT,
     apply_preview_robots_to_html,
     build_package,
+    canonical_href_for_html,
     default_output_dir,
     iter_publish_sources,
 )
@@ -37,6 +39,20 @@ class BuildWebsiteTests(unittest.TestCase):
         self.assertEqual(output, REPO_ROOT.parent / "dist" / "preview")
         self.assertFalse(str(output).startswith(str(REPO_ROOT)))
 
+    def test_canonical_href_for_html_pages(self):
+        self.assertEqual(
+            canonical_href_for_html("index.html"),
+            "https://webharvest.org/",
+        )
+        self.assertEqual(
+            canonical_href_for_html("ide.html"),
+            "https://webharvest.org/ide.html",
+        )
+        self.assertEqual(
+            canonical_href_for_html("documentation/index.html"),
+            "https://webharvest.org/documentation/index.html",
+        )
+
     def test_preview_applies_single_noindex_robots_meta(self):
         sample = "<html><head><meta charset='utf-8'></head><body></body></html>"
         updated = apply_preview_robots_to_html(sample)
@@ -56,10 +72,15 @@ class BuildWebsiteTests(unittest.TestCase):
             self.assertEqual(production_count, 80)
 
             for html_path in preview.rglob("*.html"):
+                rel = html_path.relative_to(preview).as_posix()
                 text = html_path.read_text(encoding="utf-8")
                 robots = ROBOTS_META_PATTERN.findall(text)
                 self.assertEqual(len(robots), 1, msg=html_path.name)
                 self.assertIn("noindex", robots[0].lower())
+                canonicals = CANONICAL_LINK_PATTERN.findall(text)
+                self.assertEqual(len(canonicals), 1, msg=rel)
+                expected = canonical_href_for_html(rel)
+                self.assertIn(f'href="{expected}"', canonicals[0], msg=rel)
             self.assertFalse((preview / "sitemap.xml").exists())
             source_robots = (REPO_ROOT / "robots.txt").read_bytes()
             self.assertEqual(
@@ -68,12 +89,12 @@ class BuildWebsiteTests(unittest.TestCase):
             )
 
             for html_path in production.rglob("*.html"):
-                rel = html_path.relative_to(production)
-                source = REPO_ROOT / rel
-                self.assertEqual(
-                    html_path.read_text(encoding="utf-8"),
-                    source.read_text(encoding="utf-8"),
-                )
+                rel = html_path.relative_to(production).as_posix()
+                text = html_path.read_text(encoding="utf-8")
+                canonicals = CANONICAL_LINK_PATTERN.findall(text)
+                self.assertEqual(len(canonicals), 1, msg=rel)
+                expected = canonical_href_for_html(rel)
+                self.assertIn(f'href="{expected}"', canonicals[0], msg=rel)
             self.assertTrue((production / "sitemap.xml").is_file())
             robots_text = (production / "robots.txt").read_text(encoding="utf-8")
             self.assertNotIn(STALE_ROBOTS_SITEMAP_COMMENT, robots_text)
@@ -100,6 +121,8 @@ class BuildWebsiteTests(unittest.TestCase):
             self.assertTrue(locations)
             for loc in locations:
                 self.assertTrue(loc.startswith("https://webharvest.org/"))
+            self.assertIn("https://webharvest.org/", locations)
+            self.assertNotIn("https://webharvest.org/index.html", locations)
 
             for package in (preview, production):
                 for forbidden in (
