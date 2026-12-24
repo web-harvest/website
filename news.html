@@ -6,14 +6,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>WebHarvest News &amp; Updates</title>
     <meta name="description"
-        content="WebHarvest release notes and project updates. Latest published release: v2.2.0." />
+        content="WebHarvest project news, engineering updates, and release status. Latest published release: v2.2.0; v2.3 in active development on GitHub." />
     <link rel="canonical" href="https://webharvest.org/news.html" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://webharvest.org/news.html" />
     <meta property="og:title" content="WebHarvest News &amp; Updates" />
     <meta property="og:description"
-        content="WebHarvest release notes and project updates. Latest published release: v2.2.0." />
+        content="WebHarvest project news and engineering updates. v2.2.0 is the latest published release; v2.3 is in development." />
     <meta property="og:image" content="https://webharvest.org/images/logo.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "WebHarvest News",
+      "url": "https://webharvest.org/news.html",
+      "description": "Project news and engineering updates for the WebHarvest open-source data extraction framework.",
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Why We Revived WebHarvest (and Why Declarative Data Extraction Matters in 2026)",
+          "datePublished": "2026-12-24",
+          "url": "https://webharvest.org/news/why-we-revived-webharvest.html"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Inside v2.3 Development: Modernizing the Core and Designing the Plugin SPI",
+          "datePublished": "2026-12-24",
+          "url": "https://webharvest.org/news.html#inside-v23-development-core-and-plugin-spi"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Our New Official Home: webharvest.org and GitHub",
+          "datePublished": "2026-12-24",
+          "url": "https://webharvest.org/news.html#new-official-home-webharvest-org-and-github"
+        }
+      ]
+    }
+    </script>
     <link rel="stylesheet" href="css/enterprise.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -21,7 +50,6 @@
 
 <body>
 
-    <!-- Header -->
     <header class="site-header">
         <div class="container header-inner">
             <a href="index.html" class="brand"
@@ -49,44 +77,178 @@
         </div>
     </header>
 
-    <!-- Hero -->
     <section class="hero">
         <div class="container hero-inner">
             <div class="hero-content">
                 <h1>WebHarvest News<br />&amp; Updates</h1>
-                <p class="lead">Release status and announcements</p>
+                <p class="lead">Release status, milestones, and engineering notes</p>
+                <p class="hero-description">
+                    <strong>v2.2.0</strong> is the latest published release. <strong>v2.3</strong> is in active development
+                    on GitHub and has not been released yet.
+                </p>
             </div>
         </div>
     </section>
 
-    <section class="container" style="margin-top: 4rem; margin-bottom: 6rem;">
-        <div class="feature-card" style="max-width: 900px; margin: 0 auto; line-height: 1.8; color: var(--gray-700);">
-            <p style="font-size: 1.05rem; margin-top: 0;">
-                <strong>v2.2.0</strong> is the latest published version. Download links and documentation for that
-                release are on the <a href="/#download">home page</a>.
+    <section class="container" style="margin-top: 3rem; margin-bottom: 6rem; max-width: 900px;">
+        <article id="why-we-revived-webharvest" class="feature-card"
+            style="margin-bottom: 2.5rem; line-height: 1.8; color: var(--gray-700);">
+            <p style="margin: 0 0 0.5rem;">
+                <time datetime="2026-12-24" style="font-size: 0.9rem; color: var(--text-secondary);">December 24, 2026</time>
+                · <a href="#why-we-revived-webharvest" style="color: var(--text-secondary); font-size: 0.9rem;"
+                    aria-label="Permalink to this article">#</a>
             </p>
-            <p style="font-size: 1.05rem;">
-                <strong>v2.3</strong> is in development and has <strong>not</strong> been released. There is no 2.3
-                download yet. Follow progress on
-                <a href="https://github.com/web-harvest/web-harvest/issues">GitHub</a>.
+            <h2 style="margin: 0 0 1rem; font-size: 1.65rem; color: var(--text-primary);">
+                <a href="news/why-we-revived-webharvest.html" style="color: inherit; text-decoration: none;">Why We Revived
+                    WebHarvest (and Why Declarative Data Extraction Matters in 2026)</a>
+            </h2>
+            <p style="margin-top: 0;">
+                Twenty years after its launch in 2006, WebHarvest is back in active development. Here is why deterministic,
+                self-hosted data extraction still solves a real problem in 2026.
             </p>
-            <p style="font-size: 1.05rem; margin-bottom: 0;">
-                A new website at <strong>webharvest.org</strong> is being prepared. These pages are the first part of
-                that site; fuller documentation and other sections will follow over time.
-            </p>
-        </div>
+            <a href="news/why-we-revived-webharvest.html" class="btn btn-primary" style="margin-top: 0.5rem;">
+                <i class="fas fa-book-open"></i> Read the full article
+            </a>
+        </article>
 
-        <div style="max-width: 900px; margin: 3rem auto 0; text-align: center;">
+        <article id="inside-v23-development-core-and-plugin-spi" class="feature-card"
+            style="margin-bottom: 2.5rem; line-height: 1.8; color: var(--gray-700);">
+            <p style="margin: 0 0 0.5rem;">
+                <time datetime="2026-12-24" style="font-size: 0.9rem; color: var(--text-secondary);">December 24, 2026</time>
+                · <a href="#inside-v23-development-core-and-plugin-spi"
+                    style="color: var(--text-secondary); font-size: 0.9rem;" aria-label="Permalink to this article">#</a>
+            </p>
+            <h2 style="margin: 0 0 1rem; font-size: 1.65rem; color: var(--text-primary);">Inside v2.3 Development:
+                Modernizing the Core and Designing the Plugin SPI</h2>
+            <p>
+                Now that WebHarvest is settled in its new home on GitHub, we want to share a straightforward look at what
+                we are actually building for the upcoming <strong>v2.3</strong> line — and what still stands between the
+                current <code>main</code> branch and a published release.
+            </p>
+            <p>
+                First, the clear caveat: <strong>v2.3 is in active development and has no published download or fixed
+                    release date yet.</strong> If you need a stable build today, use <strong>v2.2.0</strong>.
+            </p>
+
+            <h3 style="color: var(--text-primary); margin-top: 2rem;">1. Modernizing the Java core (JDK 17+)</h3>
+            <p>
+                A twenty-year-old codebase carries history. On the <code>v2.3</code> line, we have moved the baseline to
+                <strong>JDK 17+</strong> and are systematically cleaning up legacy dependencies, build configuration, and
+                runtime internals. The goal is a core engine that builds cleanly on modern toolchains without workarounds and
+                gives contributors a predictable, well-structured codebase.
+            </p>
+
+            <h3 style="color: var(--text-primary); margin-top: 2rem;">2. Decoupling extensions with a Plugin SPI</h3>
+            <p>
+                One of the biggest architectural goals for <code>v2.3</code> is separating the core execution engine from
+                optional integrations — such as databases, FTP, mail, browser automation, and archive handling.
+            </p>
+            <p>
+                Rather than baking every connector into a single monolithic distribution, we are designing and implementing
+                an independent <strong>Plugin Service Provider Interface (SPI)</strong>. A stable SPI lets optional modules
+                and third-party processors declare their capabilities cleanly, load predictably at runtime, and evolve
+                without forcing changes inside the core engine. Finalizing this SPI is currently our primary architectural
+                milestone before <code>v2.3</code> can be considered release-ready.
+            </p>
+
+            <h3 style="color: var(--text-primary); margin-top: 2rem;">3. Quality, tests, and release-readiness discipline</h3>
+            <p>
+                Shipping a modernization release only helps users if it is genuinely dependable. Alongside architectural
+                work, we maintain an explicit release-readiness checklist in the repository covering runtime verification,
+                dependency notices, automated test stability, and packaging checks. Until every blocking item passes,
+                <code>v2.3</code> stays in development.
+            </p>
+
+            <h3 style="color: var(--text-primary); margin-top: 2rem;">4. Practical developer workflows: CLI and Web IDE</h3>
+            <p>WebHarvest is built for two distinct moments in a pipeline's lifecycle:</p>
+            <ul>
+                <li><strong>Headless CLI &amp; Java embedding</strong> for scheduled jobs, CI/CD pipelines, and server
+                    deployments.</li>
+                <li><strong>Web IDE</strong> for authoring, running, and inspecting XML scraper configurations interactively
+                    before moving them to production.</li>
+            </ul>
+            <p style="margin-bottom: 0;">
+                Keeping both paths clean and dependable remains a core priority as we prepare the <code>v2.3</code> line.
+            </p>
+
+            <h3 style="color: var(--text-primary); margin-top: 2rem;">Follow the work</h3>
+            <p style="margin-bottom: 0;">
+                Every task, architectural discussion, and pull request is visible in <a
+                    href="https://github.com/web-harvest/web-harvest">github.com/web-harvest/web-harvest</a>. We will
+                continue posting concise development updates here as major milestones — starting with the Plugin SPI — land
+                on <code>main</code>.
+            </p>
+        </article>
+
+        <article id="new-official-home-webharvest-org-and-github" class="feature-card"
+            style="line-height: 1.8; color: var(--gray-700);">
+            <p style="margin: 0 0 0.5rem;">
+                <time datetime="2026-12-24" style="font-size: 0.9rem; color: var(--text-secondary);">December 24, 2026</time>
+                · <a href="#new-official-home-webharvest-org-and-github"
+                    style="color: var(--text-secondary); font-size: 0.9rem;" aria-label="Permalink to this article">#</a>
+            </p>
+            <h2 style="margin: 0 0 1rem; font-size: 1.65rem; color: var(--text-primary);">Our New Official Home:
+                webharvest.org and GitHub</h2>
+            <p>
+                WebHarvest now has a new official home for its website, documentation, source code, and community
+                discussions:
+            </p>
+            <ul>
+                <li><strong>Website &amp; documentation:</strong> <a href="https://webharvest.org/">webharvest.org</a></li>
+                <li><strong>Source code, issues &amp; pull requests:</strong> <a
+                        href="https://github.com/web-harvest/web-harvest">github.com/web-harvest/web-harvest</a></li>
+            </ul>
+            <p>
+                This is the same WebHarvest Java framework started by Vladimir Nikic in 2006 — not a fork and not a rewrite
+                under a different name. Moving day-to-day development to GitHub and publishing documentation on
+                <code>webharvest.org</code> gives the project a modern, transparent workflow that matches how Java teams work
+                today.
+            </p>
+
+            <h3 style="color: var(--text-primary); margin-top: 2rem;">What happens to SourceForge?</h3>
+            <p>
+                Our original SourceForge project (<code>web-harvest.sourceforge.net</code>) is not disappearing. It remains
+                online as the <strong>official archive for historical releases up to v2.2.0</strong>, so existing links,
+                references, and downloads continue to work without breaking.
+            </p>
+            <p>Going forward, however, all active work happens on GitHub:</p>
+            <ul>
+                <li><strong>Bug reports and feature requests</strong> belong in <a
+                        href="https://github.com/web-harvest/web-harvest/issues">GitHub Issues</a>.</li>
+                <li><strong>Code changes and documentation updates</strong> go through Pull Requests.</li>
+                <li><strong>Future releases</strong> will be published through GitHub Releases once they meet our
+                    release-readiness criteria.</li>
+            </ul>
+
+            <h3 style="color: var(--text-primary); margin-top: 2rem;">Current release status</h3>
+            <p>To keep expectations clear:</p>
+            <ul>
+                <li><strong>v2.2.0</strong> is the latest published stable release (Java 11+, BSD-style license).</li>
+                <li><strong>v2.3</strong> is in active development on GitHub (targeting JDK 17+) and has not been released
+                    yet.</li>
+            </ul>
+
+            <h3 style="color: var(--text-primary); margin-top: 2rem;">How to get involved</h3>
+            <p style="margin-bottom: 0;">
+                If you rely on WebHarvest, remember it from earlier projects, or are exploring deterministic data extraction
+                in Java, you are welcome to follow along on GitHub. Check the repository's <code>CONTRIBUTING.md</code> for
+                contribution guidelines, including our Developer Certificate of Origin (DCO) sign-off for pull requests.
+            </p>
+            <p style="margin-top: 1.25rem; margin-bottom: 0;">
+                We will use this News section to share concise, grounded updates as development progresses.
+            </p>
+        </article>
+
+        <div style="margin-top: 3rem; text-align: center;">
             <a href="https://github.com/web-harvest/web-harvest" class="btn btn-primary">
                 <i class="fab fa-github"></i> Application repository
             </a>
-            <a href="documentation/" class="btn btn-outline" style="margin-left: 1rem;">
-                <i class="fas fa-book"></i> Documentation for version 2.2.0
+            <a href="/#download" class="btn btn-outline" style="margin-left: 1rem;">
+                <i class="fas fa-download"></i> Download v2.2.0
             </a>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="container footer-content">
             <div class="footer-links">

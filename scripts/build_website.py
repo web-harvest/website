@@ -52,6 +52,7 @@ PUBLISH_DIRECTORIES = (
     "licences",
     "documentation",
     "examples",
+    "news",
 )
 
 EXCLUDED_TOP_LEVEL_NAMES = frozenset(

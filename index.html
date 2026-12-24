@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>WebHarvest - Web Scraping &amp; Data Extraction</title>
     <meta name="description"
-        content="Open-source Java framework for web data extraction using XML-based configuration. Latest published release: v2.2.0." />
+        content="Deterministic, self-hosted Java data extraction pipelines in XML. Stable on v2.2.0 today; v2.3 modernization in progress on GitHub." />
     <meta name="keywords"
         content="web scraping, data extraction, web harvesting, automation, XML, XPath, HTTP, framework, Java, open source" />
     <meta name="author" content="WebHarvest Team" />
@@ -18,7 +18,7 @@
     <meta property="og:url" content="https://webharvest.org/" />
     <meta property="og:title" content="WebHarvest - Web Scraping &amp; Data Extraction" />
     <meta property="og:description"
-        content="Open-source Java framework for web data extraction. Latest published release: v2.2.0." />
+        content="Deterministic, self-hosted Java data extraction pipelines in XML. Stable on v2.2.0; v2.3 in active development on GitHub." />
     <meta property="og:image" content="https://webharvest.org/images/logo.png" />
 
     <!-- Twitter -->
@@ -26,7 +26,7 @@
     <meta property="twitter:url" content="https://webharvest.org/" />
     <meta property="twitter:title" content="WebHarvest - Web Scraping &amp; Data Extraction" />
     <meta property="twitter:description"
-        content="Open-source Java framework for web data extraction. Latest published release: v2.2.0." />
+        content="Deterministic, self-hosted Java data extraction pipelines in XML. Stable on v2.2.0; v2.3 in active development on GitHub." />
     <meta property="twitter:image" content="https://webharvest.org/images/logo.png" />
 
     <!-- Structured Data -->
@@ -89,32 +89,35 @@
     <section class="hero">
         <div class="container hero-inner">
             <div class="hero-content">
+                <p
+                    style="display: inline-block; margin: 0 0 1rem; padding: 0.35rem 0.85rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; font-size: 0.875rem; font-weight: 600;">
+                    Open-source Java framework · Active since 2006
+                </p>
                 <h1>Web Scraping<br />&amp; Data Extraction</h1>
-                <p class="lead">Extract the web. Automate data harvesting.</p>
+                <p class="lead">Deterministic, self-hosted data extraction pipelines defined in XML and powered by
+                    Java.</p>
                 <p class="hero-description">
-                    WebHarvest is an open-source Java framework for defining web scraping and data extraction
-                    workflows in XML. The latest published release is <strong>v2.2.0</strong>.
-                    Version <strong>2.3</strong> is in development and has not been released yet.
+                    Built on twenty years of open-source continuity — stable today on <strong>v2.2.0</strong>, actively
+                    modernized on GitHub for <strong>v2.3</strong>.
+                </p>
+                <p style="margin-top: 0.75rem; font-size: 0.9rem; opacity: 0.9; line-height: 1.6;">
+                    Latest published release: <strong>v2.2.0</strong> (Java 11+) · Next line in development:
+                    <strong>v2.3</strong> (JDK 17+, not yet released)
                 </p>
                 <div class="hero-buttons">
-                    <a class="btn btn-primary btn-large" href="documentation/getting-started.html">
-                        <i class="fas fa-book"></i>
-                        Documentation for version 2.2.0
-                    </a>
-                    <a class="btn btn-secondary btn-large"
-                        href="https://sourceforge.net/projects/web-harvest/files/webhervest/2.2.0/">
+                    <a class="btn btn-primary btn-large" href="/#download">
                         <i class="fas fa-download"></i>
                         Download v2.2.0
                     </a>
-                    <a class="btn btn-outline btn-large" href="https://github.com/web-harvest/web-harvest">
+                    <a class="btn btn-secondary btn-large" href="https://github.com/web-harvest/web-harvest">
                         <i class="fab fa-github"></i>
-                        Source on GitHub
+                        Follow v2.3 on GitHub
                     </a>
                 </div>
                 <div style="margin-top: 1rem; font-size: 0.95rem;">
-                    <a href="#features"
+                    <a href="#why-now"
                         style="color: var(--lime); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem;">
-                        <i class="fas fa-arrow-down"></i> Overview
+                        <i class="fas fa-arrow-down"></i> Why WebHarvest now
                     </a>
                 </div>
             </div>
@@ -125,6 +128,95 @@
                 </picture>
             </div>
         </div>
+    </section>
+
+    <!-- Why WebHarvest Now -->
+    <section class="features container" id="why-now" style="padding-top: 4rem;">
+        <div class="section-header">
+            <h2>Why WebHarvest Now</h2>
+            <p class="section-subtitle">Modern data teams still need extraction pipelines they can read, version, audit,
+                and run on their own infrastructure.</p>
+        </div>
+        <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-file-code"></i></div>
+                <h3>Declarative &amp; Versionable</h3>
+                <p>Define the entire pipeline — fetching, cleaning, parsing, transforming, and writing output — in
+                    readable XML configurations. Review changes in Git, reuse templates, and keep extraction logic separate
+                    from brittle glue code.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-server"></i></div>
+                <h3>Self-Hosted, Zero Lock-In</h3>
+                <p>Run WebHarvest on your own JVM, servers, or CI pipelines with no third-party proxy, no per-request
+                    billing, and no opaque cloud dependencies. Your infrastructure, your schedule, your data.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-history"></i></div>
+                <h3>20 Years of Continuity, Modernized</h3>
+                <p>Started by Vladimir Nikic in 2006, WebHarvest is not a weekend wrapper. The same open-source project is
+                    now actively maintained on GitHub under its BSD-style license, with steady engineering work toward a
+                    modernized v2.3.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture at a Glance -->
+    <section class="container" id="architecture-glance" style="padding: 4rem 0 5rem;">
+        <div class="section-header">
+            <h2>Architecture at a Glance</h2>
+            <p class="section-subtitle">WebHarvest turns multi-step web and API extraction into a composable, deterministic
+                processing graph.</p>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
+                <div class="diagram-box accent" style="max-width: none;">
+                    <strong>1. Sources</strong>
+                    <small>HTTP endpoints, HTML pages, REST/XML APIs, and local files</small>
+                </div>
+                <div class="diagram-box" style="max-width: none;">
+                    <strong>2. Declarative Pipeline</strong>
+                    <small>Versioned XML configuration defining variables, loops, and processor steps</small>
+                </div>
+                <div class="diagram-box" style="max-width: none;">
+                    <strong>3. Core &amp; Plugins</strong>
+                    <small>Composable processors for HTTP, HTML-to-XML cleanup, XPath/XSLT, and modular extensions</small>
+                </div>
+                <div class="diagram-box primary" style="max-width: none;">
+                    <strong>4. Structured Output</strong>
+                    <small>Clean XML, JSON, files, databases, or custom downstream sinks</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-grid" style="margin-top: 2.5rem;">
+            <div class="feature-card">
+                <h3>1. Core Execution Engine</h3>
+                <p>Executes XML-defined processor graphs predictably. Built-in processors handle HTTP fetching, HTML
+                    normalization, XPath/XSLT extraction, variables, control flow, and file operations without forcing
+                    boilerplate Java code for every site.</p>
+            </div>
+            <div class="feature-card">
+                <h3>2. Modular Plugin Ecosystem (SPI in Progress)</h3>
+                <p>Integrations such as databases, FTP, mail, browser automation, and archives belong in clean,
+                    independent modules rather than a rigid monolith. A dedicated Plugin SPI is a central focus of the
+                    v2.3 architecture so extensions can evolve independently of the core.</p>
+            </div>
+            <div class="feature-card">
+                <h3>3. Two Ways to Run</h3>
+                <p>Run configurations headlessly from the <strong>CLI</strong> or embedded inside a <strong>Java
+                        application</strong> for production schedules and CI pipelines, or use the <strong>Web
+                        IDE</strong> to author, inspect, and iterate on scrapers interactively.</p>
+            </div>
+        </div>
+
+        <p style="margin-top: 2rem;">
+            <a href="documentation/architecture.html"
+                style="color: var(--magenta); font-weight: 700; text-decoration: none;">
+                Read the architecture overview <i class="fas fa-arrow-right" style="font-size: 0.85em;"></i>
+            </a>
+        </p>
     </section>
 
     <!-- IDE Preview Section -->
@@ -251,6 +343,105 @@
                     <a href="ide.html" class="tag">IDE</a>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Current Focus & Roadmap -->
+    <section class="container" id="roadmap" style="padding: 2rem 0 4rem;">
+        <div class="section-header">
+            <h2>Current Focus &amp; Roadmap</h2>
+            <p class="section-subtitle">We publish clear, honest status instead of speculative dates. Use
+                <strong>v2.2.0</strong> today for stable production workflows, and follow <strong>v2.3</strong>
+                development directly on GitHub.</p>
+        </div>
+
+        <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: 2.5rem;">
+            <div class="feature-card" style="border-color: var(--lime);">
+                <h3>Stable today (v2.2.0)</h3>
+                <p style="margin-bottom: 0;">Published distribution on Java 11+, XML processor suite, CLI, and Web IDE.
+                </p>
+            </div>
+            <div class="feature-card">
+                <h3>In active development (v2.3)</h3>
+                <p style="margin-bottom: 0;">Ongoing modernization on GitHub. There is no <strong>v2.3</strong> download
+                    or fixed release date yet — we ship when release-readiness criteria are met.</p>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3><i class="fas fa-coffee" style="color: var(--magenta);"></i> Modern Java Core (JDK 17+)</h3>
+                <p style="margin-bottom: 0;">Updating the codebase, build toolchain, and runtime dependencies to a clean
+                    JDK 17+ baseline so WebHarvest is straightforward to build, audit, and maintain.</p>
+            </div>
+            <div class="feature-card">
+                <h3><i class="fas fa-puzzle-piece" style="color: var(--magenta);"></i> Independent Plugin SPI</h3>
+                <p style="margin-bottom: 0;">Designing and implementing a stable Service Provider Interface (SPI) that
+                    cleanly separates the core engine from optional connectors and community extensions.</p>
+            </div>
+            <div class="feature-card">
+                <h3><i class="fas fa-vial" style="color: var(--magenta);"></i> Reliability &amp; Release Discipline</h3>
+                <p style="margin-bottom: 0;">Strengthening automated test coverage, runtime predictability, and explicit
+                    release-readiness gates before cutting new stable versions.</p>
+            </div>
+            <div class="feature-card">
+                <h3><i class="fas fa-users" style="color: var(--magenta);"></i> Open Developer Ecosystem</h3>
+                <p style="margin-bottom: 0;">Keeping code, issues, documentation, and contributor guidelines (including
+                    DCO sign-off) transparent and easy to follow on GitHub.</p>
+            </div>
+        </div>
+
+        <p style="margin-top: 2.5rem;">
+            <a href="https://github.com/web-harvest/web-harvest" class="btn btn-outline">
+                <i class="fab fa-github"></i> Explore issues &amp; progress on GitHub
+            </a>
+        </p>
+    </section>
+
+    <!-- Latest News -->
+    <section style="padding: 4rem 0; background: var(--gray-50);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Latest News</h2>
+                <p class="section-subtitle">Grounded updates from the WebHarvest project.</p>
+            </div>
+            <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                <article class="feature-card">
+                    <time datetime="2026-12-24" style="font-size: 0.875rem; color: var(--text-secondary);">December 24,
+                        2026</time>
+                    <h3 style="margin-top: 0.75rem;"><a href="news/why-we-revived-webharvest.html"
+                            style="color: inherit; text-decoration: none;">Why We Revived WebHarvest</a></h3>
+                    <p>Twenty years after its launch in 2006, WebHarvest is back in active development. Here is why
+                        deterministic, self-hosted data extraction still solves a real problem in 2026.</p>
+                    <a href="news/why-we-revived-webharvest.html" style="color: var(--magenta); font-weight: 600;">Read
+                        the article <i class="fas fa-arrow-right" style="font-size: 0.85em;"></i></a>
+                </article>
+                <article class="feature-card">
+                    <time datetime="2026-12-24" style="font-size: 0.875rem; color: var(--text-secondary);">December 24,
+                        2026</time>
+                    <h3 style="margin-top: 0.75rem;"><a href="news.html#inside-v23-development-core-and-plugin-spi"
+                            style="color: inherit; text-decoration: none;">Inside v2.3 Development</a></h3>
+                    <p>A look at JDK 17+ modernization, an independent Plugin SPI, stricter release-readiness standards,
+                        and CLI/Web IDE ergonomics.</p>
+                    <a href="news.html#inside-v23-development-core-and-plugin-spi"
+                        style="color: var(--magenta); font-weight: 600;">Read more <i class="fas fa-arrow-right"
+                            style="font-size: 0.85em;"></i></a>
+                </article>
+                <article class="feature-card">
+                    <time datetime="2026-12-24" style="font-size: 0.875rem; color: var(--text-secondary);">December 24,
+                        2026</time>
+                    <h3 style="margin-top: 0.75rem;"><a href="news.html#new-official-home-webharvest-org-and-github"
+                            style="color: inherit; text-decoration: none;">Our New Official Home</a></h3>
+                    <p>WebHarvest has moved to webharvest.org and active development on GitHub. SourceForge remains the
+                        historical archive for releases up to v2.2.0.</p>
+                    <a href="news.html#new-official-home-webharvest-org-and-github"
+                        style="color: var(--magenta); font-weight: 600;">Read more <i class="fas fa-arrow-right"
+                            style="font-size: 0.85em;"></i></a>
+                </article>
+            </div>
+            <p style="margin-top: 2rem;">
+                <a href="news.html" class="btn btn-primary"><i class="fas fa-newspaper"></i> All news &amp; updates</a>
+            </p>
         </div>
     </section>
 

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Why We Revived WebHarvest (and Why Declarative Data Extraction Matters in 2026)</title>
+    <meta name="description"
+        content="Why we brought WebHarvest back into active open-source development on GitHub, and why deterministic, self-hosted XML data extraction in Java matters more than ever in 2026." />
+    <link rel="canonical" href="https://webharvest.org/news/why-we-revived-webharvest.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://webharvest.org/news/why-we-revived-webharvest.html" />
+    <meta property="og:title"
+        content="Why We Revived WebHarvest (and Why Declarative Data Extraction Matters in 2026)" />
+    <meta property="og:description"
+        content="Twenty years after its launch in 2006, WebHarvest is back in active development. Here is why deterministic, self-hosted data extraction still solves a real problem in 2026." />
+    <meta property="og:image" content="https://webharvest.org/images/logo.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Why We Revived WebHarvest (and Why Declarative Data Extraction Matters in 2026)",
+      "description": "Why we brought WebHarvest back into active open-source development on GitHub, and why deterministic, self-hosted XML data extraction in Java matters more than ever in 2026.",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Organization",
+        "name": "WebHarvest Contributors"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "WebHarvest",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://webharvest.org/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://webharvest.org/news/why-we-revived-webharvest.html"
+      },
+      "image": "https://webharvest.org/images/logo.png"
+    }
+    </script>
+    <link rel="stylesheet" href="../css/enterprise.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="brand"
+                style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: var(--spacing-3);">
+                <picture>
+                    <source type="image/webp" srcset="../images/logo.webp" />
+                    <img src="../images/logo.png" alt="WebHarvest" class="logo" width="56" height="56" loading="eager" />
+                </picture>
+                <span class="project-name">WebHarvest</span>
+            </a>
+            <nav class="main-nav">
+                <a href="../about.html">About</a>
+                <a href="../documentation/getting-started.html"
+                    style="background: linear-gradient(135deg, var(--lime), #8BC34A); color: white; padding: 0.5rem 1rem; border-radius: var(--radius-md); font-weight: 700;"><i
+                        class="fas fa-rocket"></i> Get Started</a>
+                <a href="../plugins.html">Plugins</a>
+                <a href="../ide.html">IDE</a>
+                <a href="../cli.html">CLI</a>
+                <a href="../examples/">Examples</a>
+                <a href="../documentation/">Docs</a>
+                <a href="../news.html" class="active">News</a>
+                <a href="../support.html">Support</a>
+                <a class="cta" href="/#download">Download</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <p class="lead" style="font-size: 1rem; margin-bottom: 0.5rem;">
+                    <a href="../news.html" style="color: var(--lime); text-decoration: none;"><i
+                            class="fas fa-arrow-left"></i> News</a>
+                </p>
+                <h1 style="font-size: clamp(1.75rem, 4vw, 2.75rem);">Why We Revived WebHarvest<br /><span
+                        style="font-weight: 600; font-size: 0.65em;">(and Why Declarative Data Extraction Matters in
+                        2026)</span></h1>
+                <p class="hero-description"><time datetime="2026-12-24">December 24, 2026</time></p>
+            </div>
+        </div>
+    </section>
+
+    <article class="container" style="max-width: 760px; margin: 3rem auto 6rem; line-height: 1.85; color: var(--gray-700);">
+        <p style="font-size: 1.1rem;">
+            When Vladimir Nikic released the first version of WebHarvest in 2006, the web looked very different. Yet the
+            core engineering problem it set out to solve — turning messy, semi-structured web pages and endpoints into clean,
+            reliable data — has only grown more important.
+        </p>
+        <p>
+            In 2026, almost every organization depends on external data pipelines: price and catalog monitoring,
+            public-registry syncs, legacy portal integrations, research datasets, and structured feeds for analytics and
+            AI workflows. Paradoxically, building those pipelines has not become simpler. Most teams today find themselves
+            stuck between three awkward options:
+        </p>
+        <ol>
+            <li><strong>Closed scraping SaaS platforms</strong> that charge per request, hide execution behind opaque
+                proxies, and create vendor lock-in the moment volume grows.</li>
+            <li><strong>One-off imperative scripts</strong> written in a hurry, mixing HTTP retries, HTML parsing, state
+                handling, and output formatting into fragile code that breaks silently and nobody wants to maintain six
+                months later.</li>
+            <li><strong>LLM-only extraction</strong> that looks impressive in a demo, but becomes expensive, slow, and
+                non-deterministic when you need auditable, repeatable output across thousands of pages every day.</li>
+        </ol>
+        <p>That gap is exactly why we revived WebHarvest.</p>
+
+        <h2 style="color: var(--text-primary); margin-top: 2.5rem;">The enduring case for declarative pipelines</h2>
+        <p>
+            WebHarvest takes a deliberately boring, durable approach: <strong>describe the extraction workflow
+                declaratively in XML, and let a tested Java engine execute it.</strong>
+        </p>
+        <p>
+            Instead of rewriting boilerplate for every source, a configuration expresses the pipeline directly — fetch a
+            page or API response, normalize malformed HTML into XML, extract fields with XPath or XSLT, loop over paginated
+            results, and emit structured output. Because the workflow lives in plain text files, it fits naturally into Git
+            reviews, CI checks, and long-term maintenance.
+        </p>
+        <p>
+            Just as importantly, WebHarvest is <strong>self-hosted and deterministic</strong>. Given the same input and the
+            same configuration, it produces the same output on your own JVM, inside your own network, with zero external
+            platform sitting in the middle. When teams do pair extraction with modern AI systems, deterministic harvesting is
+            the clean, predictable ingestion layer that keeps downstream costs and errors under control.
+        </p>
+
+        <h2 style="color: var(--text-primary); margin-top: 2.5rem;">Continuity, not hype</h2>
+        <p>
+            Reviving a twenty-year-old open-source project comes with a responsibility: respect what worked, be honest about
+            what needs modernization, and avoid promising more than the codebase delivers today.
+        </p>
+        <p>That is why we are keeping our communication plain:</p>
+        <ul>
+            <li><strong>v2.2.0</strong> remains the current published release — tested, usable today, and documented on
+                <code>webharvest.org</code>.</li>
+            <li><strong>v2.3</strong> is actively being engineered on GitHub, not rushed out the door. We are modernizing the
+                core to JDK 17+, cleaning up legacy dependencies, and separating optional integrations behind a clean Plugin
+                SPI so the framework is easier to extend and maintain for the next decade.</li>
+            <li><strong>No artificial deadlines.</strong> We will cut new releases when automated tests, runtime behavior, and
+                release-readiness checks genuinely pass.</li>
+        </ul>
+
+        <h2 style="color: var(--text-primary); margin-top: 2.5rem;">Built in the open</h2>
+        <p>
+            WebHarvest has moved to <a href="https://webharvest.org/">webharvest.org</a> and <a
+                href="https://github.com/web-harvest/web-harvest">github.com/web-harvest/web-harvest</a>, while SourceForge
+            stays online as the historical archive for releases through v2.2.0. The core continues under its BSD-style
+            license, with open issue tracking and clear contribution standards.
+        </p>
+        <p>
+            We revived WebHarvest because solid, self-hosted, declarative data extraction tools deserve to stay alive and
+            well-maintained. If you build data pipelines in Java and value predictability over hype, we invite you to try
+            v2.2.0, explore the ongoing v2.3 work on GitHub, and follow our engineering updates here.
+        </p>
+
+        <p style="margin-top: 3rem;">
+            <a href="../news.html" class="btn btn-outline"><i class="fas fa-newspaper"></i> Back to all news</a>
+            <a href="/#download" class="btn btn-primary" style="margin-left: 0.75rem;"><i
+                    class="fas fa-download"></i> Download v2.2.0</a>
+        </p>
+    </article>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="../about.html">About</a>
+                <a href="../news.html">News</a>
+                <a href="../support.html">Support</a>
+                <a href="../documentation/">Documentation for version 2.2.0</a>
+                <a href="https://github.com/web-harvest">GitHub organization</a>
+                <a href="https://github.com/web-harvest/web-harvest">Application source</a>
+                <a href="https://github.com/web-harvest/web-harvest/issues">Issues</a>
+                <a href="https://sourceforge.net/projects/web-harvest/">SourceForge</a>
+            </div>
+            <div class="footer-legal">
+                <p>Copyright © 2006-2025 WebHarvest Contributors. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
