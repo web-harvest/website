@@ -3,7 +3,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from scripts.generate_sitemap import SITEMAP_NS, generate_sitemap
+from scripts.generate_sitemap import SITEMAP_NS, generate_sitemap, public_url_for_page
 
 
 class GenerateSitemapTests(unittest.TestCase):
@@ -39,7 +39,7 @@ class GenerateSitemapTests(unittest.TestCase):
                 [
                     "https://example.test/documentation/guide.html",
                     "https://example.test/examples/sample.xml",
-                    "https://example.test/index.html",
+                    "https://example.test/",
                 ],
             )
             self.assertEqual(
@@ -60,6 +60,18 @@ class GenerateSitemapTests(unittest.TestCase):
 
             self.assertEqual(first, second)
             self.assertNotIn(b"lastmod", first)
+
+    def test_root_index_maps_to_base_url_with_trailing_slash(self):
+        self.assertEqual(
+            public_url_for_page("https://webharvest.org", "index.html"),
+            "https://webharvest.org/",
+        )
+        self.assertEqual(
+            public_url_for_page(
+                "https://webharvest.org", "documentation/index.html"
+            ),
+            "https://webharvest.org/documentation/index.html",
+        )
 
     def test_rejects_non_http_base_url(self):
         with tempfile.TemporaryDirectory() as temporary:
