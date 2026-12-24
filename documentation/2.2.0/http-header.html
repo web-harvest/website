@@ -247,11 +247,11 @@ content type negotiation, custom headers, and API requirements. Must be used as 
         </section>
 
         <section class="section">
-            <h2 class="section-title">Parameters</h2><ul style="line-height: 1.8;"><li><strong>name</strong>: (required): The HTTP header name (e.g., Authorization, Content-Type, User-Agent)</li><li><strong>Content (body)</strong>: : The HTTP header value</li></ul>
+            <h2 class="section-title">Parameters</h2><ul style="line-height: 1.8;"><li><strong>name</strong>: (required): The HTTP header name (e.g., Authorization, Content-Type, User-Agent)</li><li><strong>Content (body)</strong>: The HTTP header value</li></ul>
         </section>
 
         <section class="section">
-            <h2 class="section-title">Important Notes</h2><ul style="line-height: 1.8;"><li>Parent Element: : Must be used as child of <code><http></code> element</li><li>Header Names: : Standard HTTP header names (case-insensitive per HTTP spec)</li><li>Dynamic Values: : Header values support variable substitution with ${var}</li><li>Multiple Headers: : Can define multiple headers in single HTTP request</li><li>Overwriting: : If same header name used twice, last value wins</li></ul>
+            <h2 class="section-title">Important Notes</h2><ul style="line-height: 1.8;"><li>Parent Element: Must be used as child of <code><http></code> element</li><li>Header Names: Standard HTTP header names (case-insensitive per HTTP spec)</li><li>Dynamic Values: Header values support variable substitution with ${var}</li><li>Multiple Headers: Can define multiple headers in single HTTP request</li><li>Overwriting: If same header name used twice, last value wins</li></ul>
         </section>
 
         <section class="section">

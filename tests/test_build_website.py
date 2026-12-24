@@ -129,6 +129,9 @@ class BuildWebsiteTests(unittest.TestCase):
                     (package / "favicon.ico").is_file(),
                     msg=f"{package.name} missing favicon.ico",
                 )
+                og_image = package / "images" / "og-webharvest.png"
+                self.assertTrue(og_image.is_file(), msg=f"{package.name} missing og image")
+                self.assertGreater(og_image.stat().st_size, 10_000)
 
             for package in (preview, production):
                 for forbidden in (
