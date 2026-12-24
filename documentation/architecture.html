@@ -66,6 +66,20 @@
         </div>
     </section>
 
+    <!-- Architecture TL;DR -->
+    <section class="container" style="margin-top: 2rem;">
+        <div
+            style="background: linear-gradient(135deg, #E8F5E9, #F1F8E9); border-left: 4px solid var(--lime); padding: 1.5rem 2rem; border-radius: var(--radius-lg); max-width: 960px; margin: 0 auto; line-height: 1.8; color: var(--gray-700);">
+            <h2 style="margin: 0 0 0.75rem; font-size: 1.25rem; color: var(--text-primary);">Architecture TL;DR</h2>
+            <p style="margin: 0;">WebHarvest is a pipeline engine written in Java. You describe <em>what</em> to fetch
+                and <em>how</em> to transform it in a declarative XML configuration, and the runtime executes a
+                deterministic graph of composable processors (HTTP, HTML-to-XML, XPath, XSLT, templating, and extension
+                modules). You can run the same configuration headlessly via the CLI, embed it in a Java service, or test it
+                interactively in the Web IDE. On the v2.2.x line, extensions live alongside the core distribution; in v2.3,
+                we are decoupling them behind a clean Plugin SPI on JDK 17+.</p>
+        </div>
+    </section>
+
     <!-- High-Level Architecture -->
     <section class="container" style="margin-top: 4rem;">
         <div class="section-header">

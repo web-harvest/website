@@ -52,8 +52,8 @@ class BuildWebsiteTests(unittest.TestCase):
             production = base / "production"
             preview_count = build_package(REPO_ROOT, preview, "preview")
             production_count = build_package(REPO_ROOT, production, "production")
-            self.assertEqual(preview_count, 79)
-            self.assertEqual(production_count, 79)
+            self.assertEqual(preview_count, 80)
+            self.assertEqual(production_count, 80)
 
             for html_path in preview.rglob("*.html"):
                 text = html_path.read_text(encoding="utf-8")
